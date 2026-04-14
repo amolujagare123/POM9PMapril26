@@ -10,31 +10,20 @@ import org.testng.annotations.Test;
 import pages.AddClient;
 import pages.Login;
 import pages.Menu;
+import util.DoLogin;
 
 import java.io.IOException;
 import java.sql.*;
+import java.text.ParseException;
 import java.time.Duration;
 import java.util.ArrayList;
 
-import static util.Conversion.getCountry;
-import static util.Conversion.getGender;
+import static util.Conversion.*;
 import static util.ForDataProvider.getMyData;
 
-public class AddClientDBTest {
+public class AddClientDBTest extends DoLogin  {
 
-    WebDriver driver ;
-    @BeforeClass
-    public void doLogin()
-    {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.get("http://localhost/ip");
 
-        Login login = new Login(driver);
-        login.setUsername("amolujagare@gmail.com");
-        login.setPassword("admin123");
-        login.clickLogin();
-    }
 
     @Test(dataProvider = "getData")
     public void addCustomer(
@@ -56,7 +45,7 @@ public class AddClientDBTest {
             String website,
             String vat,
             String tax
-    ) throws ClassNotFoundException, SQLException {
+    ) throws ClassNotFoundException, SQLException, ParseException {
 
 
         ArrayList<String> expected = new ArrayList<>();
@@ -149,7 +138,7 @@ public class AddClientDBTest {
 
             actual.add(getGender(rs.getString("client_gender")));
 
-            actual.add(rs.getString("client_birthdate"));
+            actual.add(dateConversion(rs.getString("client_birthdate")));
 
             actual.add(rs.getString("client_phone"));
             actual.add(rs.getString("client_fax"));
@@ -163,7 +152,7 @@ public class AddClientDBTest {
         System.out.println("expected="+expected);
         System.out.println("actual="+actual);
 
-        //Assert.assertEquals(actual,expected,"Incorrect or No error message");
+        Assert.assertEquals(actual,expected,"Incorrect or No error message");
 
     }
 

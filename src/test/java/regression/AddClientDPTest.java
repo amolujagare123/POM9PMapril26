@@ -10,27 +10,16 @@ import org.testng.annotations.Test;
 import pages.AddClient;
 import pages.Login;
 import pages.Menu;
+import util.DoLogin;
 
 import java.io.IOException;
 import java.time.Duration;
 
 import static util.ForDataProvider.getMyData;
 
-public class AddClientDPTest {
+public class AddClientDPTest extends DoLogin {
 
-    WebDriver driver ;
-    @BeforeClass
-    public void doLogin()
-    {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.get("http://localhost/ip");
 
-        Login login = new Login(driver);
-        login.setUsername("amolujagare@gmail.com");
-        login.setPassword("admin123");
-        login.clickLogin();
-    }
 
     @Test(dataProvider = "getData")
     public void addCustomer(

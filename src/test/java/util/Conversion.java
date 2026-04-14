@@ -1,5 +1,8 @@
 package util;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.LinkedHashMap;
 
 public class Conversion {
@@ -36,9 +39,17 @@ public class Conversion {
     {
         LinkedHashMap<String, String> lhm = new LinkedHashMap<>();
         lhm.put("0","Male");
-        lhm.put("1","Feale");
+        lhm.put("1","Female");
         lhm.put("2","Other");
 
         return lhm.get(genderID);
+    }
+
+    // expected /excel date format : dd-MMM-yyyy
+    public static String dateConversion(String dbDate) throws ParseException // yyyy-MM-dd
+    {
+        Date date = new SimpleDateFormat("yyyy-MM-dd").parse(dbDate);
+
+        return  new SimpleDateFormat("dd-MMM-yyyy").format(date);
     }
 }

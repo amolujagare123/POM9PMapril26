@@ -7,24 +7,12 @@ import org.testng.annotations.Test;
 import pages.AddClient;
 import pages.Login;
 import pages.Menu;
+import util.DoLogin;
 
 import java.time.Duration;
 
-public class AddClientTest {
+public class AddClientTest extends DoLogin {
 
-    WebDriver driver ;
-    @BeforeClass
-    public void doLogin()
-    {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.get("http://localhost/ip");
-
-        Login login = new Login(driver);
-        login.setUsername("amolujagare@gmail.com");
-        login.setPassword("admin123");
-        login.clickLogin();
-    }
 
     @Test
     public void addCustomer()

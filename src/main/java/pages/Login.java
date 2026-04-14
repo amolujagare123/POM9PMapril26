@@ -12,17 +12,30 @@ public class Login {
     txtUser.sendKeys("dsds");
     */
 
+    // Logo
+    @FindBy(xpath = "//img[contains(@class,'login-logo')]")
+    public WebElement logo;
+
+    // Email Label
+    @FindBy(xpath = "//label[@for='email']")
+    public WebElement emailLabel;
+
+    // Password Label
+    @FindBy(xpath = "//label[@for='password']")
+    public WebElement passwordLabel;
+
+
     @FindBy(id = "email")
-    WebElement txtUser;
+    public WebElement txtUser;
 
     @FindBy(id="password")
-    WebElement txtPassword;
+    public WebElement txtPassword;
 
     @FindBy(xpath = "//button[@type='submit']")
-    WebElement btnLogin;
+    public WebElement btnLogin;
 
     @FindBy(xpath = "//a[@class='btn btn-default']")
-    WebElement forgotPassword;
+    public WebElement forgotPassword;
 
     public void clickForgotPassword()
     {
